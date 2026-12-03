@@ -43,7 +43,7 @@ function visiveis() { return D.egressos.filter(r => ['disp', 'aberto'].includes(
 function render() {
   const base = visiveis();
   const nDisp = base.filter(r => BT.categoria(r, D.conferencias) === 'disp').length;
-  const nConf = base.filter(r => ['open', 'confirmou'].includes((D.conferencias[BT.chave(r.nome)] || {}).s)).length;
+  const nConf = base.filter(r => (D.conferencias[BT.chave(r.nome)] || {}).s === 'confirmou').length;
   const nAreas = new Set(base.flatMap(r => r.areas)).size;
   $('stats').innerHTML = [[base.length, 'egressos procurando oportunidade'], [nDisp, 'disponíveis para começar'], [nConf, 'com interesse confirmado'], [nAreas, 'áreas de interesse']]
     .map(([b, s]) => `<div class="stat"><b>${BT.esc(b)}</b><span>${BT.esc(s)}</span></div>`).join('');

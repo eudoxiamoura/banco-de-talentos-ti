@@ -10,7 +10,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Gr
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--head);color:#fff}
-header.adm{background:#26302a}
 header h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:700}
 header p{margin:0;max-width:62ch;opacity:.92}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
@@ -18,13 +17,11 @@ header p{margin:0;max-width:62ch;opacity:.92}
 .stat b{display:block;font-size:32px;line-height:1.1}
 .stat span{font-size:14px;opacity:.9}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-input[type=search],input[type=password],input[type=text],textarea{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:44px;width:100%}
-textarea{min-height:120px;font-size:14px}
+input[type=search]{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:44px;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.chip[aria-pressed=true],.primary{background:var(--g);border-color:var(--g);color:#fff}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
@@ -42,19 +39,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radiu
 .li{background:#0a66c2;border-color:#0a66c2;color:#fff}
 .check{font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .empty{padding:40px;text-align:center;color:var(--mut);background:var(--panel);border-radius:14px;border:1px dashed var(--line)}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
-.box h2{margin:0 0 6px;font-size:21px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
 .note{font-size:14px;color:var(--mut);margin:8px 0 0}
-.msg{font-size:14px;margin-top:10px;min-height:1em}
-.msg.err{color:var(--r)}
-.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.mini button{font-size:13px;min-height:36px;padding:4px 10px}
-dialog{border:0;border-radius:16px;padding:0;max-width:min(520px,94vw);width:100%;background:var(--panel);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-.dlg{padding:22px;display:flex;flex-direction:column;gap:12px}
-.dlg h2{margin:0;font-size:24px;line-height:1.15}
-.vbtns{display:grid;gap:8px}
 footer{font-size:13px;color:var(--mut)}
 footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}

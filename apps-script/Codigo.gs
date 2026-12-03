@@ -2,7 +2,7 @@
    Cole este arquivo no Apps Script da planilha de respostas (Extensões › Apps Script).
    A cada resposta nova do formulário, regera dados/egressos.json no GitHub.
    Uma vez por dia, pede por e-mail que os egressos confirmem se ainda procuram oportunidade.
-   A conversão das linhas segue a mesma regra do painel (coordenacao/index.html, função converter).
+   E-mail e telefone nunca vão para o site.
    Funções terminadas em _ são internas: o Apps Script não deixa a página de resposta chamá-las. */
 const ARQ = 'dados/egressos.json';
 const FUSO = 'America/Porto_Velho';
@@ -49,7 +49,7 @@ function publicar_(alterar, mensagem) {
       github_('put', { message: mensagem, content: Utilities.base64Encode(JSON.stringify(D, null, 1), Utilities.Charset.UTF_8), sha: atual.sha });
       return true;
     } catch (e) {
-      /* 409: o arquivo mudou no GitHub entre a leitura e a gravação (ex.: painel publicou); tenta de novo */
+      /* 409: o arquivo mudou no GitHub entre a leitura e a gravação (ex.: dois envios ao mesmo tempo); tenta de novo */
       if (!/GitHub 409/.test(e.message) || tentativa >= 3) throw e;
       Utilities.sleep(2000);
     }
