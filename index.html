@@ -43,9 +43,9 @@ function visiveis() { return D.egressos.filter(r => ['disp', 'aberto'].includes(
 function render() {
   const base = visiveis();
   const nDisp = base.filter(r => BT.categoria(r, D.conferencias) === 'disp').length;
-  const nConf = base.filter(r => D.conferencias[BT.chave(r.nome)]).length;
+  const nConf = base.filter(r => ['open', 'confirmou'].includes((D.conferencias[BT.chave(r.nome)] || {}).s)).length;
   const nAreas = new Set(base.flatMap(r => r.areas)).size;
-  $('stats').innerHTML = [[base.length, 'egressos procurando oportunidade'], [nDisp, 'disponíveis para começar'], [nConf, 'conferidos no LinkedIn'], [nAreas, 'áreas de interesse']]
+  $('stats').innerHTML = [[base.length, 'egressos procurando oportunidade'], [nDisp, 'disponíveis para começar'], [nConf, 'com interesse confirmado'], [nAreas, 'áreas de interesse']]
     .map(([b, s]) => `<div class="stat"><b>${BT.esc(b)}</b><span>${BT.esc(s)}</span></div>`).join('');
   $('chips').innerHTML = VISTAS.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === vista}">${l}</button>`).join('');
   const q = BT.chave($('q').value), ar = $('area').value;

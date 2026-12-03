@@ -43,6 +43,7 @@
 
 <section class="box">
 <h2>2. Conferir no LinkedIn</h2>
+<p class="note">A cada 90 dias, cada egresso recebe um e-mail perguntando se ainda procura oportunidade. Quem disser que não, ou não responder em 30 dias, sai da página pública sozinho. A conferência abaixo é opcional, para quando quiser olhar alguém no LinkedIn.</p>
 <p class="note">Abre um egresso por vez, começando por quem está há mais tempo sem conferência. Abra o perfil, veja se tem o selo "Open to Work" e marque o que encontrou. Quem for marcado como indisponível sai da página pública.</p>
 <div class="row"><button type="button" class="primary" id="btnVerif">Começar conferência</button></div>
 </section>
@@ -218,8 +219,8 @@ function render() {
   if (!D) return;
   const cat = r => BT.categoria(r, D.conferencias);
   const pub = D.egressos.filter(r => ['disp', 'aberto'].includes(cat(r)));
-  const velhos = pub.filter(r => BT.idadeDias(r) > BT.DIAS_RECONFIRMAR).length;
-  $('stats').innerHTML = [[D.egressos.length, 'cadastrados'], [pub.length, 'na página pública'], [Object.keys(D.conferencias).length, 'conferidos no LinkedIn'], [velhos, 'com cadastro de mais de 6 meses']]
+  const velhos = pub.filter(r => BT.idadeDias(r, D.conferencias) > BT.DIAS_RECONFIRMAR).length;
+  $('stats').innerHTML = [[D.egressos.length, 'cadastrados'], [pub.length, 'na página pública'], [Object.keys(D.conferencias).length, 'conferidos ou com resposta'], [velhos, 'com cadastro de mais de 6 meses']]
     .map(([b, s]) => `<div class="stat"><b>${BT.esc(b)}</b><span>${BT.esc(s)}</span></div>`).join('');
   $('chips').innerHTML = VISTAS.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === vista}">${l}</button>`).join('');
   const q = BT.chave($('q').value), ar = $('area').value;

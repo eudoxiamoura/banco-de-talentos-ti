@@ -17,11 +17,16 @@ const BT = (() => {
     'Empregado fora da área de TI': 'aberto',
     'Empregado na área de TI': 'empregado'
   };
+  /* open, nosignal e off vêm do painel; confirmou, saiu e expirou vêm da reconfirmação por e-mail (apps-script/Codigo.gs) */
   const CONFERENCIA = {
-    open: ['Open to Work no LinkedIn', 'ok'],
-    nosignal: ['Sem selo no LinkedIn', 'warn'],
-    off: ['Indisponível no LinkedIn', 'no']
+    open: ['Open to Work no LinkedIn', 'ok', 'conferido em'],
+    nosignal: ['Sem selo no LinkedIn', 'warn', 'conferido em'],
+    off: ['Indisponível no LinkedIn', 'no', 'conferido em'],
+    confirmou: ['Confirmou que procura oportunidade', 'ok', 'em'],
+    saiu: ['Informou que não procura mais', 'no', 'em'],
+    expirou: ['Não respondeu à reconfirmação', 'no', 'desde']
   };
+  const FORA = ['off', 'saiu', 'expirou'];
   const ROTULO = {
     disp: ['Disponível', 'ok'], aberto: ['Aberto a propostas', 'warn'],
     empregado: ['Empregado na área', 'neu'], off: ['Não disponível', 'no']
@@ -29,18 +34,25 @@ const BT = (() => {
 
   function categoria(r, conf) {
     const c = conf[chave(r.nome)];
-    if (c && c.s === 'off') return 'off';
+    if (c && FORA.includes(c.s)) return 'off';
     return CATEGORIA[r.status] || 'aberto';
   }
-  const idadeDias = r => { const d = dataResp(r.ts); return d ? Math.floor((Date.now() - d) / 864e5) : 0; };
+  /* Dias desde que o egresso disse que procura: o cadastro ou a última reconfirmação, o que for mais recente */
+  const idadeDias = (r, conf) => {
+    const d = dataResp(r.ts), c = conf[chave(r.nome)];
+    const dc = c && c.s === 'confirmou' ? new Date(c.d + 'T00:00:00') : null;
+    const ult = d && dc ? Math.max(d, dc) : (d || dc);
+    return ult ? Math.floor((Date.now() - ult) / 864e5) : 0;
+  };
 
   function ficha(r, conf, i, extra = '') {
     const c = categoria(r, conf), ck = conf[chave(r.nome)], d = dataResp(r.ts);
     const st = ROTULO[c], li = urlSegura(r.li), cv = urlSegura(r.cv);
+    const cf = ck && (CONFERENCIA[ck.s] || ['Conferido', 'neu', 'em']);
     const chk = ck
-      ? `<span class="pill ${CONFERENCIA[ck.s][1]}">${CONFERENCIA[ck.s][0]}</span><span class="meta">conferido em ${esc(fmtIso(ck.d))}</span>`
+      ? `<span class="pill ${cf[1]}">${cf[0]}</span><span class="meta">${cf[2]} ${esc(fmtIso(ck.d))}</span>`
       : (li ? '<span class="pill neu">Ainda não conferido no LinkedIn</span>' : '<span class="pill neu">Sem perfil no LinkedIn</span>');
-    const velho = ['disp', 'aberto'].includes(c) && idadeDias(r) > DIAS_RECONFIRMAR
+    const velho = ['disp', 'aberto'].includes(c) && idadeDias(r, conf) > DIAS_RECONFIRMAR
       ? `<span class="pill warn">Cadastro de ${d ? MESES[d.getMonth()] + '/' + d.getFullYear() : ''}</span>` : '';
     return `<article class="card" style="animation-delay:${Math.min(i, 12) * 25}ms">
 <div><h3>${esc(r.nome)}</h3><div class="meta">Técnico em Informática, concluído em ${esc(r.ano)} · ${esc(r.status)}</div></div>
