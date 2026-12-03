@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de Talentos · Egressos de TI · IFRO Ariquemes</title>
+<meta name="description" content="Egressos do curso técnico em Informática do IFRO Campus Ariquemes disponíveis para oportunidades de trabalho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Banco de Talentos · Egressos de TI</h1>
+<p>Egressos do curso técnico em Informática do IFRO Campus Ariquemes que procuram uma oportunidade na área. Empresas e instituições podem conhecer o perfil de cada um e falar com eles pelo LinkedIn.</p>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="tools">
+<input type="search" id="q" placeholder="Buscar por nome, cidade ou habilidade" aria-label="Buscar">
+<select id="area" aria-label="Área de interesse"><option value="">Todas as áreas</option></select>
+<div class="chips" id="chips"></div>
+</div>
+<div class="grid" id="list"><div class="empty">Carregando egressos…</div></div>
+<p class="note" id="count"></p>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p id="foot"></p>
+<p>Quer divulgar uma vaga ou falar com a coordenação do curso? Procure a Coordenação do Curso Técnico em Informática do IFRO Campus Ariquemes. Os dados exibidos foram enviados pelos próprios egressos, que autorizaram a divulgação ao preencher o formulário do Banco de Talentos.</p>
+</div></footer>
+
+<script src="assets/comum.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+let D = null, vista = 'todos';
+const VISTAS = [['todos', 'Todos'], ['disp', 'Disponíveis'], ['aberto', 'Abertos a propostas']];
+
+function visiveis() { return D.egressos.filter(r => ['disp', 'aberto'].includes(BT.categoria(r, D.conferencias))); }
+
+function render() {
+  const base = visiveis();
+  const nDisp = base.filter(r => BT.categoria(r, D.conferencias) === 'disp').length;
+  const nConf = base.filter(r => D.conferencias[BT.chave(r.nome)]).length;
+  const nAreas = new Set(base.flatMap(r => r.areas)).size;
+  $('stats').innerHTML = [[base.length, 'egressos procurando oportunidade'], [nDisp, 'disponíveis para começar'], [nConf, 'conferidos no LinkedIn'], [nAreas, 'áreas de interesse']]
+    .map(([b, s]) => `<div class="stat"><b>${BT.esc(b)}</b><span>${BT.esc(s)}</span></div>`).join('');
+  $('chips').innerHTML = VISTAS.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === vista}">${l}</button>`).join('');
+  const q = BT.chave($('q').value), ar = $('area').value;
+  let rs = base.filter(r => vista === 'todos' || BT.categoria(r, D.conferencias) === vista);
+  if (ar) rs = rs.filter(r => r.areas.includes(ar));
+  if (q) rs = rs.filter(r => BT.chave(r.nome + ' ' + r.obs + ' ' + r.areas.join(' ')).includes(q));
+  rs.sort((a, b) => (BT.dataResp(b.ts) || 0) - (BT.dataResp(a.ts) || 0));
+  $('list').innerHTML = rs.length ? rs.map((r, i) => BT.ficha(r, D.conferencias, i)).join('') : '<div class="empty">Nenhum egresso com esses filtros.</div>';
+  $('count').textContent = rs.length + ' egressos nesta visualização.';
+  $('foot').textContent = 'Lista atualizada em ' + BT.fmtIso(D.atualizadoEm) + '.';
+}
+
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; vista = b.dataset.v; render(); });
+$('q').addEventListener('input', render);
+$('area').addEventListener('change', render);
+BT.ligarLerMais($('list'));
+
+fetch('dados/egressos.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { D = d; BT.preencherAreas($('area'), visiveis()); render(); })
+  .catch(() => { $('list').innerHTML = '<div class="empty">Não foi possível carregar a lista agora. Tente novamente em instantes.</div>'; });
+}
+</script>
+</body>
+</html>

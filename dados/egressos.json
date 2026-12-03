@@ -1,0 +1,353 @@
+{
+ "atualizadoEm": "2026-12-03",
+ "egressos": [
+  {
+   "ts": "03/02/2026 14:02:23",
+   "nome": "Eduardo de Souza Alves",
+   "ano": "2025",
+   "li": "https://br.linkedin.com/in/eduardo-de-souza-alves-180086362",
+   "areas": [
+    "Desenvolvimento Web",
+    "Desenvolvimento Mobile",
+    "Banco de Dados",
+    "Análise de Dados"
+   ],
+   "status": "Estudando e trabalhando",
+   "cv": "https://drive.google.com/open?id=1bhJUnLDPGl-ZrTrTjE5sli0LvxVHX2mV",
+   "obs": "Atualmente estou ingressando em analise e desenvolvimento de sistemas no período noturno e busco vagas de emprego durante o dia"
+  },
+  {
+   "ts": "03/02/2026 14:36:53",
+   "nome": "Lucas Daniel Carvalho Ferreira",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/lucas-daniel-2ab334313",
+   "areas": [
+    "Suporte Técnico"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1QWD3nAOHIyfYRI3K-XFJWNjj65EYLOza",
+   "obs": "Procuro emprego no município de Jaru."
+  },
+  {
+   "ts": "03/02/2026 14:31:40",
+   "nome": "Jonatas de Almeida Barros",
+   "ano": "2021",
+   "li": "https://www.linkedin.com/in/jonatas-almeida-barros",
+   "areas": [
+    "Desenvolvimento Web",
+    "Banco de Dados",
+    "Suporte Técnico",
+    "Análise de Dados"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1Eqe3J16zx_Az1-bS1XqbOtlHFuZQ_5j3",
+   "obs": "Estou em busca de oportunidade como primeiro contato na area profissional, atualmente moro em porto velho e com isso tenho interesse em trabalhos remotos se forem em outras localidades."
+  },
+  {
+   "ts": "03/02/2026 14:33:57",
+   "nome": "Felipe Queiroz Rech",
+   "ano": "2019",
+   "li": "https://www.linkedin.com/in/felipe-queiroz-rech-6a326a210",
+   "areas": [
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação"
+   ],
+   "status": "Empregado na área de TI",
+   "cv": "https://drive.google.com/open?id=1YAa4GjnUlg_K_eSTYwdamKuMdMhH0IIA",
+   "obs": "atualmente no 8° período de Direito na FAAr"
+  },
+  {
+   "ts": "03/02/2026 14:36:45",
+   "nome": "Renata Vitória Bragança Severino",
+   "ano": "2022",
+   "li": "https://www.linkedin.com/in/renata-vit%C3%B3ria-bragana%C3%A7a-severino-ba9177321/",
+   "areas": [
+    "Desenvolvimento Web",
+    "Desenvolvimento Mobile",
+    "Banco de Dados",
+    "Segurança da Informação",
+    "Análise de Dados"
+   ],
+   "status": "Estudando (graduação/cursos)",
+   "cv": "https://drive.google.com/open?id=1c_Hih8m2BvopIC29oRkZ83aarGAuQz3A",
+   "obs": "Por enquanto nenhum."
+  },
+  {
+   "ts": "03/02/2026 14:45:50",
+   "nome": "Guilherme Rafael Crisostomo Castelo",
+   "ano": "2018",
+   "li": "https://www.linkedin.com/in/castelo-guilherme/",
+   "areas": [
+    "Desenvolvimento Web",
+    "Banco de Dados",
+    "Suporte Técnico",
+    "Análise de Dados"
+   ],
+   "status": "Empregado na área de TI",
+   "cv": "https://drive.google.com/open?id=1lntyvXF_Eg20_LTv_SWs7od_ojO-NJ1W",
+   "obs": "Trabalhando atualmente como Analista de Suporte a 5 anos no cargo na mesma empresa. Pretendo migrar para área de desenvolvimento web backend com Node.js ou frontend com Angular."
+  },
+  {
+   "ts": "03/02/2026 14:57:59",
+   "nome": "Julio César Barbosa Santos",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/julio-césar-barbosa-santos-7a4028325/",
+   "areas": [
+    "Desenvolvimento Web",
+    "Suporte Técnico"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=15LULJbxFPVlVp9I6iR8E85eJXAzSdJXQ",
+   "obs": "Meu objetivo é crescer profissionalmente na área de tecnologia, aplicando e aprimorando meus conhecimentos em informática, hardware e programação. Busco oportunidades que me permitam adquirir experiência prática, evoluir tecnicamente e contribuir com soluções eficientes, sempre com foco em aprendizado contínuo e desenvolvimento profissional."
+  },
+  {
+   "ts": "03/02/2026 14:58:35",
+   "nome": "Pedro Henrique Lima Leal",
+   "ano": "2023",
+   "li": "https://www.linkedin.com/in/pedro-henrique-lima-leal",
+   "areas": [
+    "Desenvolvimento Web",
+    "Banco de Dados",
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação"
+   ],
+   "status": "Estudando e trabalhando",
+   "cv": "https://drive.google.com/open?id=1xLiMJxSMJFCAtINTaxChCX20dQEuVDBQ",
+   "obs": "Trabalho na Dabliu Marketing e estudo engenharia de software"
+  },
+  {
+   "ts": "03/02/2026 15:15:16",
+   "nome": "Welington Vinicius da Silva",
+   "ano": "2019",
+   "li": "",
+   "areas": [
+    "Desenvolvimento Web",
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação",
+    "Manutenção de computadores e periféricos"
+   ],
+   "status": "Empregado na área de TI",
+   "cv": "https://drive.google.com/open?id=1GD5Ik-gJbIcNyL-R3F5CAEJjTv-JJ5OI",
+   "obs": "Sou morador de machadinho do Oeste, trabalho na área de T.I, tenho meu cnpj e presto serviço para Mediall Brasil no hospital de machadinho do Oeste- RO"
+  },
+  {
+   "ts": "03/02/2026 16:29:27",
+   "nome": "Hector Alejandro Perez Corniel",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/hector-alejandro-perez-corniel-9257923a3",
+   "areas": [
+    "Desenvolvimento Web",
+    "Desenvolvimento Mobile",
+    "Banco de Dados",
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação",
+    "Análise de Dados"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1ST-AesAfjqoHu4UaftGWsYoK-pjbLEzz",
+   "obs": "Eu irei fazer o meu melhor sempre"
+  },
+  {
+   "ts": "03/02/2026 16:41:16",
+   "nome": "Henrique Martins Silva",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/henrique-martins-silva-50597226b",
+   "areas": [
+    "Banco de Dados",
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação",
+    "Análise de Dados"
+   ],
+   "status": "Estudando (graduação/cursos)",
+   "cv": "https://drive.google.com/open?id=1jhjtBDMyc8nmW7zjAzf_seoL38bNnV88",
+   "obs": "Estou me formando em Segurança Cibernética e procuro um emprego em horário integral"
+  },
+  {
+   "ts": "03/02/2026 17:17:20",
+   "nome": "Marcos Gabriel Marques da Silva",
+   "ano": "2024",
+   "li": "",
+   "areas": [
+    "Banco de Dados",
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação",
+    "Análise de Dados",
+    "Areás voltadas a eletrotécnico"
+   ],
+   "status": "Estudando e trabalhando",
+   "cv": "https://drive.google.com/open?id=1o2CIeFJtkVtHcxpxGg370f4DDRWEFXGv",
+   "obs": "Estou à disposição."
+  },
+  {
+   "ts": "03/02/2026 23:10:30",
+   "nome": "Ana Clara Rodrigues Petri Sarmento",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/ana-clara-rodrigues-petri-sarmento-a0b359322",
+   "areas": [
+    "Desenvolvimento Web",
+    "Suporte Técnico",
+    "Análise de Dados",
+    "Administração"
+   ],
+   "status": "Estudando (graduação/cursos)",
+   "cv": "https://drive.google.com/open?id=1CPTdbizV0_YBuhjcfhVDXqvOe3Xw0zkQ",
+   "obs": "Disponível para trabalhar home Office. Interesse em aprender e se desenvolver em Banco de Dados e Segurança da Informação. Interesse em aprender e se desenvolver em Administração e auxiliar administrativo. Facilidade em trabalho em equipe e boa comunicação. Interesse em atuar em Desenvolvimento Web, Suporte Técnico e Análise de Dados. Disponível para horários flexíveis."
+  },
+  {
+   "ts": "04/02/2026 08:34:19",
+   "nome": "Ellen Machado",
+   "ano": "2018",
+   "li": "https://www.linkedin.com/in/EllenMachado",
+   "areas": [
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação",
+    "Análise de Dados"
+   ],
+   "status": "Empregado fora da área de TI",
+   "cv": "https://drive.google.com/open?id=1D4pzc9OEaPXwacj3Gcqrsh5ZIpywo22V",
+   "obs": "Desejo me desenvolver na minha área de formação."
+  },
+  {
+   "ts": "04/02/2026 13:08:49",
+   "nome": "Maria Clara Sanagioto de Moura",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/maria-clara-sanagioto-709381375",
+   "areas": [
+    "Suporte Técnico"
+   ],
+   "status": "Estudando (graduação/cursos)",
+   "cv": "https://drive.google.com/open?id=1vIb5G7HbmBEKjKQeV7z_Afskw5PK2Eea",
+   "obs": "Resido em Alto Paraíso e estou disponível para trabalho remoto ou presencial, com preferência pela modalidade remota."
+  },
+  {
+   "ts": "05/02/2026 11:10:06",
+   "nome": "Felipe Murilo Alves Torres",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/felipe-murilo-alves-torres-040821399",
+   "areas": [
+    "Desenvolvimento Web",
+    "Suporte Técnico"
+   ],
+   "status": "Estudando (graduação/cursos)",
+   "cv": "https://drive.google.com/open?id=1rglCgbjD3TpRvMEJSYZ-7yxbM_20329t",
+   "obs": "Interesse em oportunidades nas áreas de Desenvolvimento Web. Disponível para aprendizado, estágio, trabalho presencial ou remoto. Perfil iniciante, porém comprometido com evolução técnica contínua."
+  },
+  {
+   "ts": "06/02/2026 10:42:10",
+   "nome": "Mikaele Nascimento Da Silva",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/mikaele-silva-a465b7270",
+   "areas": [
+    "Suporte Técnico"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1oCr-3356fmAU_kKA1pvZZMlQL_nXqs-D",
+   "obs": "Resido em Buritis. Tenho interesse em vagas na área de Suporte, atendimento ao cliente. Disponibilidade integral e aberta a trabalho remoto ou presencial. Busco oportunidade para adquirir experiência profissional."
+  },
+  {
+   "ts": "17/02/2026 10:36:15",
+   "nome": "Gustavo Galdino dos Santos",
+   "ano": "2025",
+   "li": "",
+   "areas": [
+    "Banco de Dados",
+    "Suporte Técnico",
+    "Segurança da Informação",
+    "Análise de Dados"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1p5maJvU2tvNT5PafwfGiTBCGuuD2jaE7",
+   "obs": "Nenhuma observação"
+  },
+  {
+   "ts": "08/03/2026 16:45:12",
+   "nome": "Larissa de Oliveira Mendes",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/larissa-oliveira-mendes-91a116328/",
+   "areas": [
+    "Desenvolvimento Web",
+    "Desenvolvimento Mobile",
+    "Suporte Técnico"
+   ],
+   "status": "Estudando (graduação/cursos)",
+   "cv": "https://drive.google.com/file/d/1kNiAQkvMNEeN2YrRFVNEVJFs0I8RP-e7/view?usp=sharing",
+   "obs": "Disponível para trabalho remoto ou presencial. Busco uma oportunidade para desenvolver minhas habilidades e contribuir, estando aberta a feedbacks e treinamentos para entregar os melhores resultados."
+  },
+  {
+   "ts": "06/04/2026 09:57:57",
+   "nome": "Matheus Teles de Andrade",
+   "ano": "2025",
+   "li": "https://www.linkedin.com/in/matheus-teles-de-andrade",
+   "areas": [
+    "Desenvolvimento Web",
+    "Desenvolvimento Mobile",
+    "Banco de Dados",
+    "Redes e Infraestrutura"
+   ],
+   "status": "Estudando (graduação/cursos)",
+   "cv": "https://drive.google.com/open?id=10Y2N9KDBeaXMRqe6rz0uCme7WfT1X5ew",
+   "obs": "Atualmente cursando Análise e Desenvolvimento de Sistemas, com experiência em frameworks Python e Typescript"
+  },
+  {
+   "ts": "30/11/2026 15:32:35",
+   "nome": "Endrew Henrique Lima Oliveira",
+   "ano": "2026",
+   "li": "https://www.linkedin.com/in/endrew-henrique-24288344b/",
+   "areas": [
+    "Suporte Técnico"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1S8ttKjkvpOn8d54ihOtNBx06NWMqgGGF",
+   "obs": "Trabalho"
+  },
+  {
+   "ts": "30/11/2026 15:41:12",
+   "nome": "Natã Frederico Sangalletti",
+   "ano": "2026",
+   "li": "https://www.linkedin.com/in/natã-frederico-sangalletti-65426b349",
+   "areas": [
+    "Desenvolvimento Web",
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1ohlM95Nw0KC53rFd_0Ds4l5605A8uEMQ",
+   "obs": "Atualmente estou morando em Cacaulândia, mas estou disposto a me mudar caso eu encontre uma vaga de interesse e um salário compatível"
+  },
+  {
+   "ts": "30/11/2026 15:48:31",
+   "nome": "Edy Henrique Machado Silva",
+   "ano": "2026",
+   "li": "https://www.linkedin.com/in/edy-capudomofii-b6456a453",
+   "areas": [
+    "Suporte Técnico"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1yEulrX-U6avRbkLnDYu9B8cYCPAdXFkv",
+   "obs": "Emprego pela manhã e tarde!"
+  },
+  {
+   "ts": "30/11/2026 16:12:25",
+   "nome": "Gustavo Fagundes de Araujo",
+   "ano": "2026",
+   "li": "https://www.linkedin.com/in/gustavo-fagundes-694379453",
+   "areas": [
+    "Redes e Infraestrutura",
+    "Suporte Técnico",
+    "Segurança da Informação"
+   ],
+   "status": "Desempregado",
+   "cv": "https://drive.google.com/open?id=1QHjha43P32qnV5XtuDewFDDCLTtKqOSp",
+   "obs": "Encaminho meu currículo para apreciação e consideração em futuras oportunidades profissionais. Tenho interesse em ingressar no mercado de trabalho, adquirir novas experiências e contribuir com responsabilidade, dedicação e disposição para aprender."
+  }
+ ],
+ "conferencias": {}
+}

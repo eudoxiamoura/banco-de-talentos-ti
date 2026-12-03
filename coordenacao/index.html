@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da coordenação · Banco de Talentos TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="band adm"><div class="wrap">
+<h1>Painel da coordenação</h1>
+<p>Atualize o Banco de Talentos com as respostas novas da planilha, confira os perfis no LinkedIn e publique a lista no site. Nada muda na página pública até você tocar em "Publicar no site".</p>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section class="box" id="boxLogin">
+<h2>Conectar ao GitHub</h2>
+<p class="note">Cole um token do GitHub com permissão de escrita apenas neste repositório. Ele fica guardado só neste navegador.</p>
+<div class="row">
+<input type="text" id="repo" placeholder="usuario/repositorio" aria-label="Repositório" style="flex:1 1 220px">
+<input type="password" id="token" placeholder="Token do GitHub (github_pat_…)" aria-label="Token do GitHub" style="flex:2 1 280px" autocomplete="off">
+<button type="button" class="primary" id="btnLogin">Conectar</button>
+<button type="button" id="btnSair" hidden>Esquecer token</button>
+</div>
+<div class="msg" id="msgLogin" role="status"></div>
+</section>
+
+<section class="box">
+<h2>1. Importar respostas da planilha</h2>
+<p class="note">No Google Planilhas, abra a aba de respostas e use Arquivo, Fazer download, Valores separados por vírgula (.csv). Envie o arquivo aqui. E-mail e telefone são descartados na importação e nunca vão para o site.</p>
+<div class="row">
+<input type="file" id="csv" accept=".csv,text/csv" aria-label="Arquivo CSV">
+</div>
+<details><summary class="note">Ou cole o conteúdo do CSV</summary><textarea id="csvTxt" aria-label="Conteúdo CSV"></textarea>
+<div class="row"><button type="button" id="btnColar">Importar texto colado</button></div></details>
+<div class="msg" id="msgCsv" role="status"></div>
+</section>
+
+<section class="box">
+<h2>2. Conferir no LinkedIn</h2>
+<p class="note">Abre um egresso por vez, começando por quem está há mais tempo sem conferência. Abra o perfil, veja se tem o selo "Open to Work" e marque o que encontrou. Quem for marcado como indisponível sai da página pública.</p>
+<div class="row"><button type="button" class="primary" id="btnVerif">Começar conferência</button></div>
+</section>
+
+<section class="box">
+<h2>3. Publicar no site</h2>
+<p class="note" id="pend">Nenhuma alteração pendente.</p>
+<div class="row"><button type="button" class="primary" id="btnPub" disabled>Publicar no site</button></div>
+<div class="msg" id="msgPub" role="status"></div>
+</section>
+
+<div class="tools">
+<input type="search" id="q" placeholder="Buscar egresso" aria-label="Buscar">
+<select id="area" aria-label="Área de interesse"><option value="">Todas as áreas</option></select>
+<div class="chips" id="chips"></div>
+</div>
+<div class="grid" id="list"><div class="empty">Conecte ao GitHub para carregar a lista.</div></div>
+</div></main>
+
+<footer class="band"><div class="wrap"><p><a href="../">Ver a página pública</a></p></div></footer>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script src="../assets/comum.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const ARQ = 'dados/egressos.json';
+let D = null, sha = null, pend = [], vista = 'todos';
+const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+const msg = (id, t, err) => { $(id).textContent = t; $(id).className = 'msg' + (err ? ' err' : ''); };
+
+/* Repositório: deduzido do endereço do GitHub Pages, ou digitado */
+function repoPadrao() {
+  const h = location.hostname, p = location.pathname.split('/').filter(Boolean);
+  return h.endsWith('.github.io') && p[0] && p[0] !== 'coordenacao' ? h.split('.')[0] + '/' + p[0] : '';
+}
+$('repo').value = store.get('bt_repo') || repoPadrao();
+$('token').value = store.get('bt_token');
+
+/* API do GitHub */
+const b64enc = s => { const b = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(t); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+async function gh(metodo, corpo) {
+  const r = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/contents/${ARQ}`, {
+    method: metodo, cache: 'no-store',
+    headers: { Authorization: 'Bearer ' + $('token').value.trim(), Accept: 'application/vnd.github+json' },
+    body: corpo ? JSON.stringify(corpo) : undefined
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(r.status === 401 ? 'token inválido ou expirado' : r.status === 404 ? 'repositório ou arquivo não encontrado' : r.status === 409 ? 'o arquivo mudou no GitHub; carregue de novo' : (j.message || 'erro ' + r.status));
+  return j;
+}
+async function carregar() {
+  msg('msgLogin', 'Carregando dados do repositório…');
+  try {
+    const j = await gh('GET');
+    D = JSON.parse(b64dec(j.content)); sha = j.sha; pend = [];
+    store.set('bt_repo', $('repo').value.trim()); store.set('bt_token', $('token').value.trim());
+    $('btnSair').hidden = false;
+    msg('msgLogin', 'Conectado. ' + D.egressos.length + ' egressos carregados, lista atualizada em ' + BT.fmtIso(D.atualizadoEm) + '.');
+    BT.preencherAreas($('area'), D.egressos); render();
+  } catch (e) { msg('msgLogin', 'Não foi possível conectar: ' + e.message + '.', true); }
+}
+$('btnLogin').addEventListener('click', carregar);
+$('btnSair').addEventListener('click', () => { store.set('bt_token', ''); $('token').value = ''; $('btnSair').hidden = true; msg('msgLogin', 'Token apagado deste navegador.'); });
+if ($('token').value && $('repo').value) carregar();
+
+/* Importação do CSV */
+function lerCSV(txt) {
+  const linhas = []; let campo = '', linha = [], aspas = false;
+  txt = txt.replace(/^﻿/, '');
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (aspas) { if (c === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else aspas = false; } else campo += c; }
+    else if (c === '"') aspas = true;
+    else if (c === ',') { linha.push(campo); campo = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; linha.push(campo); linhas.push(linha); linha = []; campo = ''; }
+    else campo += c;
+  }
+  if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
+  return linhas.filter(l => l.some(x => x.trim()));
+}
+function converter(linhas) {
+  const H = linhas[0] || [], col = re => H.findIndex(h => re.test(h));
+  const C = { ts: col(/Carimbo/i), nome: col(/Nome completo/i), ano: col(/Ano de conclus/i), li: col(/LinkedIn/i), areas: col(/rea de interesse/i), status: col(/Status/i), cv: col(/Curr/i), obs: col(/Observa/i) };
+  if (C.nome < 0 || C.status < 0) throw new Error('não encontrei as colunas "Nome completo" e "Status profissional atual"');
+  const limpa = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const vistos = new Map();
+  for (const c of linhas.slice(1)) {
+    const nome = limpa(c[C.nome]); if (!nome) continue;
+    let li = limpa(c[C.li]);
+    if (/linkedin\.com/i.test(li)) { li = li.split('?')[0]; if (!/^https?:/i.test(li)) li = 'https://' + li; li = li.replace(/^http:/i, 'https:'); } else li = '';
+    const cv = limpa(c[C.cv]);
+    const r = { ts: limpa(c[C.ts]), nome, ano: limpa(c[C.ano]), li, areas: limpa(c[C.areas]).split(',').map(s => s.trim()).filter(Boolean), status: limpa(c[C.status]), cv: /^https:\/\//.test(cv) ? cv : '', obs: limpa(c[C.obs]) };
+    const k = BT.chave(nome), ant = vistos.get(k);
+    if (!ant || (BT.dataResp(r.ts) || 0) >= (BT.dataResp(ant.ts) || 0)) vistos.set(k, r); /* fica a resposta mais recente de cada egresso */
+  }
+  return [...vistos.values()];
+}
+function importar(txt) {
+  if (!D) { msg('msgCsv', 'Conecte ao GitHub primeiro.', true); return; }
+  try {
+    const novos = converter(lerCSV(txt));
+    if (!novos.length) throw new Error('nenhuma resposta encontrada');
+    const antes = new Set(D.egressos.map(r => BT.chave(r.nome)));
+    const entram = novos.filter(r => !antes.has(BT.chave(r.nome))).length;
+    const depois = new Set(novos.map(r => BT.chave(r.nome)));
+    const saem = D.egressos.filter(r => !depois.has(BT.chave(r.nome))).length;
+    D.egressos = novos; D.atualizadoEm = BT.hoje();
+    marcar('importação da planilha (' + novos.length + ' respostas)');
+    msg('msgCsv', novos.length + ' respostas importadas: ' + entram + ' novas, ' + saem + ' removidas. Confira e publique.');
+    BT.preencherAreas($('area'), D.egressos); render();
+  } catch (e) { msg('msgCsv', 'Não consegui importar: ' + e.message + '.', true); }
+}
+$('csv').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(importar); e.target.value = ''; });
+$('btnColar').addEventListener('click', () => importar($('csvTxt').value));
+
+/* Pendências e publicação */
+function marcar(o) { pend.push(o); atualizarPend(); }
+function atualizarPend() {
+  $('btnPub').disabled = !pend.length;
+  $('pend').textContent = pend.length ? pend.length + ' alteração(ões) pendente(s): ' + [...new Set(pend)].slice(-4).join('; ') + '.' : 'Nenhuma alteração pendente.';
+}
+$('btnPub').addEventListener('click', async () => {
+  $('btnPub').disabled = true; msg('msgPub', 'Publicando…');
+  try {
+    D.atualizadoEm = BT.hoje();
+    const j = await gh('PUT', { message: 'Atualiza Banco de Talentos (' + BT.fmtIso(D.atualizadoEm) + ')', content: b64enc(JSON.stringify(D, null, 1)), sha });
+    sha = j.content.sha; pend = []; atualizarPend();
+    msg('msgPub', 'Publicado. A página pública mostra a nova lista em cerca de um minuto.');
+  } catch (e) { $('btnPub').disabled = false; msg('msgPub', 'Não foi possível publicar: ' + e.message + '.', true); }
+});
+window.addEventListener('beforeunload', e => { if (pend.length) { e.preventDefault(); e.returnValue = ''; } });
+
+/* Conferência no LinkedIn */
+function conferir(r, s) {
+  const k = BT.chave(r.nome);
+  if (s) D.conferencias[k] = { s, d: BT.hoje() }; else delete D.conferencias[k];
+  marcar('conferência de ' + r.nome.split(' ')[0]);
+}
+let fila = [], fi = 0;
+$('btnVerif').addEventListener('click', () => {
+  if (!D) { msg('msgLogin', 'Conecte ao GitHub primeiro.', true); return; }
+  const dt = r => (D.conferencias[BT.chave(r.nome)] || {}).d || '0';
+  fila = D.egressos.filter(r => BT.urlSegura(r.li) && BT.CATEGORIA[r.status] !== 'empregado').sort((a, b) => dt(a) < dt(b) ? -1 : 1);
+  fi = 0; passo(); $('dlg').showModal();
+});
+function passo() {
+  if (fi >= fila.length) { $('dlgBody').innerHTML = '<h2>Conferência concluída</h2><p>Agora toque em "Publicar no site" para levar o resultado à página pública.</p><button type="button" class="primary" data-a="fim">Fechar</button>'; return; }
+  const r = fila[fi], ck = D.conferencias[BT.chave(r.nome)];
+  $('dlgBody').innerHTML = `<div class="meta">Egresso ${fi + 1} de ${fila.length}</div><h2>${BT.esc(r.nome)}</h2>
+<div class="meta">Na planilha: ${BT.esc(r.status)}${ck ? ' · última conferência em ' + BT.esc(BT.fmtIso(ck.d)) : ''}</div>
+<a class="btn li" href="${BT.esc(BT.urlSegura(r.li))}" target="_blank" rel="noopener">Abrir perfil no LinkedIn</a>
+<p class="meta" style="margin:0">Depois de olhar o perfil, marque o que encontrou:</p>
+<div class="vbtns"><button type="button" data-a="open">Tem o selo Open to Work</button>
+<button type="button" data-a="nosignal">Sem selo, mantém o que diz a planilha</button>
+<button type="button" data-a="off">Já está empregado ou indisponível</button>
+<button type="button" data-a="pular">Pular</button><button type="button" data-a="fim">Parar por aqui</button></div>`;
+}
+$('dlgBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'fim') { $('dlg').close(); return; }
+  if (a !== 'pular') conferir(fila[fi], a);
+  fi++; passo();
+});
+$('dlg').addEventListener('close', render);
+
+/* Lista completa, com ajuste manual por egresso */
+const VISTAS = [['todos', 'Todos'], ['disp', 'Disponíveis'], ['aberto', 'Abertos a propostas'], ['fora', 'Fora da página pública']];
+function render() {
+  if (!D) return;
+  const cat = r => BT.categoria(r, D.conferencias);
+  const pub = D.egressos.filter(r => ['disp', 'aberto'].includes(cat(r)));
+  const velhos = pub.filter(r => BT.idadeDias(r) > BT.DIAS_RECONFIRMAR).length;
+  $('stats').innerHTML = [[D.egressos.length, 'cadastrados'], [pub.length, 'na página pública'], [Object.keys(D.conferencias).length, 'conferidos no LinkedIn'], [velhos, 'com cadastro de mais de 6 meses']]
+    .map(([b, s]) => `<div class="stat"><b>${BT.esc(b)}</b><span>${BT.esc(s)}</span></div>`).join('');
+  $('chips').innerHTML = VISTAS.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === vista}">${l}</button>`).join('');
+  const q = BT.chave($('q').value), ar = $('area').value;
+  let rs = D.egressos.filter(r => vista === 'todos' || (vista === 'fora' ? !['disp', 'aberto'].includes(cat(r)) : cat(r) === vista));
+  if (ar) rs = rs.filter(r => r.areas.includes(ar));
+  if (q) rs = rs.filter(r => BT.chave(r.nome + ' ' + r.obs).includes(q));
+  rs.sort((a, b) => (BT.dataResp(b.ts) || 0) - (BT.dataResp(a.ts) || 0));
+  $('list').innerHTML = rs.length ? rs.map((r, i) => BT.ficha(r, D.conferencias, i,
+    `<div class="mini" data-k="${BT.esc(BT.chave(r.nome))}"><button type="button" data-s="open">Open to Work</button><button type="button" data-s="nosignal">Sem selo</button><button type="button" data-s="off">Indisponível</button><button type="button" data-s="">Limpar</button></div>`)).join('')
+    : '<div class="empty">Nenhum egresso com esses filtros.</div>';
+}
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('.mini button'); if (!b) return;
+  const k = b.parentElement.dataset.k, r = D.egressos.find(x => BT.chave(x.nome) === k);
+  if (r) { conferir(r, b.dataset.s); render(); }
+});
+BT.ligarLerMais($('list'));
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; vista = b.dataset.v; render(); });
+$('q').addEventListener('input', render);
+$('area').addEventListener('change', render);
+}
+</script>
+</body>
+</html>

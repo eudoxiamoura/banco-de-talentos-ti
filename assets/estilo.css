@@ -1,0 +1,60 @@
+/* Banco de Talentos · Egressos de TI · IFRO Campus Ariquemes
+   Verde institucional dominante, pedra clara, vermelho de alerta; Schibsted Grotesk */
+:root{color-scheme:light dark;
+--bg:light-dark(#eeece8,#121412);--panel:light-dark(#ffffff,#1c1f1c);--ink:light-dark(#141614,#ecefea);
+--mut:light-dark(#5b605b,#a3aaa3);--line:light-dark(#d8d5cf,#2f342f);--g:light-dark(#1f7a33,#5cc26f);
+--gbg:light-dark(#e3f1e5,#1d3321);--r:light-dark(#b3261e,#ff8a80);--rbg:light-dark(#f8e3e1,#3a1f1d);
+--a:light-dark(#8a5a00,#f0c060);--abg:light-dark(#f7ecd4,#33290f);--head:light-dark(#1f7a33,#163d1e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--head);color:#fff}
+header.adm{background:#26302a}
+header h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:700}
+header p{margin:0;max-width:62ch;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.stat{background:rgba(255,255,255,.12);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:32px;line-height:1.1}
+.stat span{font-size:14px;opacity:.9}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+input[type=search],input[type=password],input[type=text],textarea{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:120px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.chip[aria-pressed=true],.primary{background:var(--g);border-color:var(--g);color:#fff}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.meta{font-size:14px;color:var(--mut)}
+.pill{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px}
+.ok{background:var(--gbg);color:var(--g)}.warn{background:var(--abg);color:var(--a)}.no{background:var(--rbg);color:var(--r)}.neu{background:var(--bg);color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;color:var(--mut)}
+.obs{font-size:15px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.obs.open{-webkit-line-clamp:unset}
+.more{border:0;background:none;padding:0;min-height:0;color:var(--g);font-size:14px;align-self:flex-start}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.acts .btn{font-size:14px}
+.li{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.check{font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.empty{padding:40px;text-align:center;color:var(--mut);background:var(--panel);border-radius:14px;border:1px dashed var(--line)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.box h2{margin:0 0 6px;font-size:21px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.msg{font-size:14px;margin-top:10px;min-height:1em}
+.msg.err{color:var(--r)}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mini button{font-size:13px;min-height:36px;padding:4px 10px}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(520px,94vw);width:100%;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg{padding:22px;display:flex;flex-direction:column;gap:12px}
+.dlg h2{margin:0;font-size:24px;line-height:1.15}
+.vbtns{display:grid;gap:8px}
+footer{font-size:13px;color:var(--mut)}
+footer a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
