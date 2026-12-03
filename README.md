@@ -17,3 +17,14 @@ Crie o token em GitHub › Settings › Developer settings › Fine-grained toke
 - Permissions: Contents, Read and write.
 
 Cole o token no painel. Ele fica salvo só no navegador de quem colou.
+
+## Importação automática do formulário
+O script `apps-script/Codigo.gs` publica no site cada resposta nova do formulário, sem passar pelo painel.
+1. Abra a planilha de respostas e vá em Extensões › Apps Script.
+2. Apague o conteúdo de `Código.gs` e cole o de `apps-script/Codigo.gs`. Salve.
+3. Em Configurações do projeto (engrenagem) › Propriedades do script, adicione:
+   - `GITHUB_REPO`: `usuario/repositorio`
+   - `GITHUB_TOKEN`: um token criado como na seção acima.
+4. Volte ao editor, escolha a função `instalar` e clique em Executar. Autorize o acesso quando o Google pedir.
+
+Depois disso, toda resposta nova aparece no site em poucos minutos. Edições ou exclusões feitas à mão na planilha entram na sincronização de hora em hora. Se o token expirar, o Google manda e-mail avisando que o acionador falhou. Nesse caso, crie um token novo e troque `GITHUB_TOKEN`.
