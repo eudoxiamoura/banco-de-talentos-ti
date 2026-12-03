@@ -102,7 +102,6 @@ function reconfirmar() {
         /* preencheu o formulário de novo depois de sair: volta ao ciclo */
         c.resposta = c.enviado = c.respondido = ''; mudancas[k] = null;
       }
-      if (r.status === 'Empregado na área de TI') continue; /* já não aparece na página pública */
       const base = [cad, c.resposta === 'confirmou' ? c.respondido : ''].sort().pop(); /* última vez que disse que procura */
       if (c.enviado && c.enviado > base) {
         if (dias(c.enviado) >= DIAS_RESPOSTA) { c.resposta = 'expirou'; c.respondido = hj; mudancas[k] = { s: 'expirou', d: hj }; }
@@ -140,10 +139,10 @@ function enviarEmail_(c, url, token) {
     htmlBody: `<p>Olá, ${esc(nome)}!</p>
 <p>Seu perfil está no Banco de Talentos dos egressos de TI do IFRO Campus Ariquemes, a página que mostra às empresas quem procura oportunidade na área.</p>
 <p>Para manter a lista atualizada, conte para a gente se você ainda procura emprego:</p>
-<p>${botao(link('sim'), 'Ainda procuro oportunidade', '#1f7a4d')}${botao(link('nao'), 'Já estou empregado(a) / quero sair', '#6b6b6b')}</p>
+<p>${botao(link('sim'), 'Ainda procuro oportunidade', '#1d4ed8')}${botao(link('nao'), 'Não procuro mais / quero sair', '#6b6b6b')}</p>
 <p>Se não houver resposta em ${DIAS_RESPOSTA} dias, seu perfil sai da página. Para voltar depois, basta preencher o formulário do Banco de Talentos de novo.</p>
 <p>${REMETENTE}</p>`,
-    body: `Olá, ${nome}!\n\nSeu perfil está no Banco de Talentos dos egressos de TI do IFRO Campus Ariquemes. Você ainda procura oportunidade?\n\nSim: ${link('sim')}\nJá estou empregado(a) / quero sair: ${link('nao')}\n\nSe não houver resposta em ${DIAS_RESPOSTA} dias, seu perfil sai da página.\n\n${REMETENTE}`
+    body: `Olá, ${nome}!\n\nSeu perfil está no Banco de Talentos dos egressos de TI do IFRO Campus Ariquemes. Você ainda procura oportunidade?\n\nSim: ${link('sim')}\nNão procuro mais / quero sair: ${link('nao')}\n\nSe não houver resposta em ${DIAS_RESPOSTA} dias, seu perfil sai da página.\n\n${REMETENTE}`
   });
 }
 
@@ -168,7 +167,7 @@ document.getElementById('b').onclick = function () {
 };
 </script>`;
   return HtmlService.createHtmlOutput(`<style>body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#1b1b1b}
-button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:6px;background:#1f7a4d;color:#fff;cursor:pointer}button:disabled{opacity:.6}</style>
+button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:6px;background:#1d4ed8;color:#fff;cursor:pointer}button:disabled{opacity:.6}</style>
 <p style="color:#555">Banco de Talentos · Egressos de TI · IFRO Campus Ariquemes</p>${corpo}`)
     .setTitle('Banco de Talentos · IFRO Ariquemes').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }

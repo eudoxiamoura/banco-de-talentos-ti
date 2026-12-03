@@ -13,13 +13,13 @@ const BT = (() => {
     'Estudando (graduação/cursos)': 'disp',
     'Estudando e trabalhando': 'aberto',
     'Empregado fora da área de TI': 'aberto',
-    'Empregado na área de TI': 'empregado'
+    'Empregado na área de TI': 'aberto'
   };
   /* Respostas da reconfirmação por e-mail (apps-script/Codigo.gs): confirmou, saiu ou expirou */
   const FORA = ['saiu', 'expirou'];
   const ROTULO = {
     disp: ['Disponível', 'ok'], aberto: ['Aberto a propostas', 'warn'],
-    empregado: ['Empregado na área', 'neu'], off: ['Não disponível', 'no']
+    off: ['Não disponível', 'no']
   };
 
   function categoria(r, conf) {

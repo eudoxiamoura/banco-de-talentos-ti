@@ -27,7 +27,7 @@ Site estático (GitHub Pages) com os egressos do curso técnico em Informática 
 
 ## Como funciona
 - **Cadastro**: toda resposta nova do formulário aparece no site em poucos minutos. Edições ou exclusões feitas à mão na planilha entram na sincronização de hora em hora.
-- **Reconfirmação**: todo dia, às 8h, o script manda e-mail a quem está há 90 dias sem confirmar interesse, contando do cadastro ou da última confirmação. O e-mail tem dois botões, "Ainda procuro oportunidade" e "Já estou empregado(a) / quero sair". Quem escolhe sair deixa a página pública na hora. Quem não responde em 30 dias também sai. Se a pessoa preencher o formulário de novo, ela volta.
+- **Reconfirmação**: todo dia, às 8h, o script manda e-mail a quem está há 90 dias sem confirmar interesse, contando do cadastro ou da última confirmação. O e-mail tem dois botões, "Ainda procuro oportunidade" e "Não procuro mais / quero sair". Quem escolhe sair deixa a página pública na hora. Quem não responde em 30 dias também sai. Se a pessoa preencher o formulário de novo, ela volta.
 - O andamento da reconfirmação fica na aba "Reconfirmação" da planilha, que não vai para o site.
 
 ## Manutenção
