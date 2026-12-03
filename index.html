@@ -3,32 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Banco de Talentos · Egressos de TI · IFRO Ariquemes</title>
+<title>Banco de Talentos · Egressos de TI · IFRO Campus Ariquemes</title>
 <meta name="description" content="Egressos do curso técnico em Informática do IFRO Campus Ariquemes disponíveis para oportunidades de trabalho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
-<header class="band"><div class="wrap">
-<h1>Banco de Talentos · Egressos de TI</h1>
-<p>Egressos do curso técnico em Informática do IFRO Campus Ariquemes que procuram uma oportunidade na área. Empresas e instituições podem conhecer o perfil de cada um e falar com eles pelo LinkedIn.</p>
-<div class="stats" id="stats"></div>
-</div></header>
+<header>
+<div class="band" style="padding-bottom:0"><div class="wrap top">
+<p class="kicker">Banco de Talentos<br>Egressos de TI</p>
+<div class="mono" aria-hidden="true"><span>B</span><span>T</span></div>
+<p class="kicker">IFRO Campus<br>Ariquemes</p>
+</div></div>
 
-<main class="band"><div class="wrap">
-<div class="tools">
+<div class="band"><div class="wrap hero">
+<div>
+<h1>Banco de<br>Talentos</h1>
+<p class="kicker">Egressos de TI · IFRO Campus Ariquemes</p>
+<p class="lead">Ex-alunos do curso técnico em Informática do Instituto Federal de Rondônia, Campus Ariquemes, que procuram uma oportunidade na área. Conheça o perfil de cada um e fale direto com eles.</p>
+<span class="rule"></span>
+</div>
+<div class="circle"><b id="total">–</b><span>egressos procurando oportunidade</span></div>
+</div></div>
+</header>
+
+<main>
+<section class="band alt"><div class="wrap nums">
+<div><h2 class="h2">Em<br>números</h2><span class="rule"></span><p class="note" id="turmas"></p></div>
+<div class="stats" id="stats"></div>
+<div class="callout"><span class="q" aria-hidden="true">“</span><div><p>Encontrou um perfil que combina com a sua vaga? Fale direto com o egresso pelo LinkedIn ou escreva para a coordenação do curso, que ajuda a divulgar a oportunidade.</p><p class="kicker">Coordenação do Técnico em Informática</p></div></div>
+</div></section>
+
+<section class="band"><div class="wrap lista">
+<aside>
+<div><h2 class="h2">Egressos<br>disponíveis</h2><span class="rule"></span></div>
+<p>Técnicos em Informática formados pelo IFRO Campus Ariquemes. Os mais recentes aparecem primeiro.</p>
 <input type="search" id="q" placeholder="Buscar por nome, cidade ou habilidade" aria-label="Buscar">
 <select id="area" aria-label="Área de interesse"><option value="">Todas as áreas</option></select>
 <div class="chips" id="chips"></div>
-</div>
-<div class="grid" id="list"><div class="empty">Carregando egressos…</div></div>
 <p class="note" id="count"></p>
-</div></main>
+</aside>
+<div class="grid" id="list"><div class="empty">Carregando egressos…</div></div>
+</div></section>
+</main>
 
 <footer class="band"><div class="wrap">
+<div class="contato">
+<div><h2 class="h2">Fale com a<br>coordenação</h2><span class="rule"></span><p>Quer divulgar uma vaga ou saber mais sobre os egressos? Fale com a Coordenação do Curso Técnico em Informática do IFRO Campus Ariquemes.</p>
+<a class="btn li enviar" href="mailto:ccti.ariquemes@ifro.edu.br?subject=Contato%20pelo%20Banco%20de%20Talentos">Enviar e-mail <span aria-hidden="true">→</span></a></div>
+<div class="itens">
+<div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg><div><p class="kicker">E-mail</p><a href="mailto:ccti.ariquemes@ifro.edu.br">ccti.ariquemes@ifro.edu.br</a></div></div>
+<div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5V15"/></svg><div><p class="kicker">Curso</p><span>Técnico em Informática</span></div></div>
+<div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><p class="kicker">Instituição</p><span>IFRO Campus Ariquemes · Rondônia</span></div></div>
+</div>
+<a class="cta" href="mailto:ccti.ariquemes@ifro.edu.br?subject=Vaga%20para%20egressos%20de%20TI"><span class="kicker">Divulgue<br>sua vaga<br>para os egressos</span><span class="seta" aria-hidden="true">→</span></a>
+</div>
+<div class="base">
+<img class="logo" src="assets/logo-ifro-ariquemes.png" alt="Instituto Federal de Rondônia, Campus Ariquemes" width="1102" height="241">
 <p id="foot"></p>
-<p>Quer divulgar uma vaga ou falar com a coordenação do curso? Procure a Coordenação do Curso Técnico em Informática do IFRO Campus Ariquemes. Os dados exibidos foram enviados pelos próprios egressos, que autorizaram a divulgação ao preencher o formulário do Banco de Talentos.</p>
+<p>Os dados exibidos foram enviados pelos próprios egressos, que autorizaram a divulgação ao preencher o formulário do Banco de Talentos.</p>
+</div>
 </div></footer>
 
 <script src="assets/comum.js"></script>
@@ -41,15 +77,17 @@ const VISTAS = [['todos', 'Todos'], ['disp', 'Disponíveis'], ['aberto', 'Aberto
 function visiveis() { return D.egressos.filter(r => ['disp', 'aberto'].includes(BT.categoria(r, D.conferencias))); }
 
 function render() {
-  const base = visiveis();
-  const nDisp = base.filter(r => BT.categoria(r, D.conferencias) === 'disp').length;
+  const base = visiveis(), cat = r => BT.categoria(r, D.conferencias);
   const nConf = base.filter(r => (D.conferencias[BT.chave(r.nome)] || {}).s === 'confirmou').length;
   const nAreas = new Set(base.flatMap(r => r.areas)).size;
-  $('stats').innerHTML = [[base.length, 'egressos procurando oportunidade'], [nDisp, 'disponíveis para começar'], [nConf, 'com interesse confirmado'], [nAreas, 'áreas de interesse']]
+  const anos = base.map(r => +r.ano).filter(Boolean);
+  $('total').textContent = base.length;
+  $('turmas').textContent = anos.length ? 'Turmas de ' + Math.min(...anos) + ' a ' + Math.max(...anos) + '.' : '';
+  $('stats').innerHTML = [[base.filter(r => cat(r) === 'disp').length, 'disponíveis para começar'], [base.filter(r => cat(r) === 'aberto').length, 'abertos a propostas'], [nConf, 'com interesse confirmado'], [nAreas, 'áreas de interesse']]
     .map(([b, s]) => `<div class="stat"><b>${BT.esc(b)}</b><span>${BT.esc(s)}</span></div>`).join('');
   $('chips').innerHTML = VISTAS.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === vista}">${l}</button>`).join('');
   const q = BT.chave($('q').value), ar = $('area').value;
-  let rs = base.filter(r => vista === 'todos' || BT.categoria(r, D.conferencias) === vista);
+  let rs = base.filter(r => vista === 'todos' || cat(r) === vista);
   if (ar) rs = rs.filter(r => r.areas.includes(ar));
   if (q) rs = rs.filter(r => BT.chave(r.nome + ' ' + r.obs + ' ' + r.areas.join(' ')).includes(q));
   rs.sort((a, b) => (BT.dataResp(b.ts) || 0) - (BT.dataResp(a.ts) || 0));

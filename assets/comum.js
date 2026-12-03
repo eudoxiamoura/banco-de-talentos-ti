@@ -42,12 +42,13 @@ const BT = (() => {
     const velho = ['disp', 'aberto'].includes(c) && idadeDias(r, conf) > DIAS_RECONFIRMAR
       ? `<span class="pill warn">Cadastro de ${d ? MESES[d.getMonth()] + '/' + d.getFullYear() : ''}</span>` : '';
     return `<article class="card" style="animation-delay:${Math.min(i, 12) * 25}ms">
-<div><h3>${esc(r.nome)}</h3><div class="meta">Técnico em Informática, concluído em ${esc(r.ano)} · ${esc(r.status)}</div></div>
-<div class="check"><span class="pill ${st[1]}">${st[0]}</span>${velho}</div>
+<div class="card-head"><span class="num">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(r.nome)}</h3><div class="meta">Técnico em Informática · IFRO Ariquemes · concluiu em ${esc(r.ano)}</div></div></div>
+<span class="rule"></span>
+<div class="check"><span class="pill ${st[1]}">${st[0]}</span>${velho}<span class="meta">${esc(r.status)}</span></div>
 <div class="tags">${r.areas.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
 ${r.obs ? `<p class="obs">${esc(r.obs)}</p>${r.obs.length > 150 ? '<button type="button" class="more">Ler mais</button>' : ''}` : ''}
 ${chk}
-<div class="acts">${li ? `<a class="btn li" href="${esc(li)}" target="_blank" rel="noopener">Ver LinkedIn</a>` : ''}${cv ? `<a class="btn" href="${esc(cv)}" target="_blank" rel="noopener">Currículo</a>` : ''}</div>
+<div class="acts">${li ? `<a class="btn li" href="${esc(li)}" target="_blank" rel="noopener">Ver LinkedIn <span aria-hidden="true">→</span></a>` : ''}${cv ? `<a class="btn" href="${esc(cv)}" target="_blank" rel="noopener">Currículo <span aria-hidden="true">→</span></a>` : ''}</div>
 </article>`;
   }
 
