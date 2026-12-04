@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-03",
+ "atualizadoEm": "2026-12-04",
  "egressos": [
   {
    "ts": "03/02/2026 14:02:23",
@@ -365,6 +365,10 @@
   "marcos gabriel marques da silva": {
    "s": "confirmou",
    "d": "2026-12-03"
+  },
+  "felipe queiroz rech": {
+   "s": "confirmou",
+   "d": "2026-12-04"
   }
  }
 }
