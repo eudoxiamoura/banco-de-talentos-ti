@@ -15,6 +15,8 @@ const BT = (() => {
     'Empregado fora da área de TI': 'aberto',
     'Empregado na área de TI': 'aberto'
   };
+  /* Como o status do formulário aparece na página */
+  const STATUS_TEXTO = { 'Desempregado': 'Em busca de emprego' };
   /* Respostas da reconfirmação por e-mail (apps-script/Codigo.gs): confirmou, saiu ou expirou */
   const FORA = ['saiu', 'expirou'];
   const ROTULO = {
@@ -44,7 +46,7 @@ const BT = (() => {
     return `<article class="card" style="animation-delay:${Math.min(i, 12) * 25}ms">
 <div class="card-head"><span class="num">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(r.nome)}</h3><div class="meta">Técnico em Informática · IFRO Ariquemes · concluiu em ${esc(r.ano)}</div></div></div>
 <span class="rule"></span>
-<div class="check"><span class="pill ${st[1]}">${st[0]}</span>${velho}<span class="meta">${esc(r.status)}</span></div>
+<div class="check"><span class="pill ${st[1]}">${st[0]}</span>${velho}<span class="meta">${esc(STATUS_TEXTO[r.status] || r.status)}</span></div>
 <div class="tags">${r.areas.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
 ${r.obs ? `<p class="obs">${esc(r.obs)}</p>${r.obs.length > 150 ? '<button type="button" class="more">Ler mais</button>' : ''}` : ''}
 ${chk}
