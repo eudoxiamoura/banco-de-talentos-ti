@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-04",
+ "atualizadoEm": "2026-12-06",
  "egressos": [
   {
    "ts": "03/02/2026 14:02:23",
@@ -347,6 +347,22 @@
    "status": "Desempregado",
    "cv": "https://drive.google.com/open?id=1QHjha43P32qnV5XtuDewFDDCLTtKqOSp",
    "obs": "Encaminho meu currículo para apreciação e consideração em futuras oportunidades profissionais. Tenho interesse em ingressar no mercado de trabalho, adquirir novas experiências e contribuir com responsabilidade, dedicação e disposição para aprender."
+  },
+  {
+   "ts": "06/12/2026 14:12:56",
+   "nome": "Lucas Daniel Rocha De Oliveira",
+   "ano": "2027",
+   "li": "",
+   "areas": [
+    "Desenvolvimento Web",
+    "Banco de Dados",
+    "Suporte Técnico",
+    "Segurança da Informação",
+    "Análise de Dados"
+   ],
+   "status": "Desempregado",
+   "cv": "",
+   "obs": "Nenhuma"
   }
  ],
  "conferencias": {
